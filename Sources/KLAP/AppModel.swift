@@ -160,6 +160,24 @@ import KLAPCore
         guard !busy, !onboarding, !loggedOut else { return }
         Task { if !onboarding && !loggedOut { await refresh(); if autoSync { await sync() } } }
     }
+    func selectTerm(_ value: String) async {
+        guard !busy, !studying, !downloadState.running, !downloadScanning else { return }
+        var saved = false
+        await perform(["Command": "term-select", "TermValue": value]) { event in
+            if event.kind == "done" { saved = true }
+        }
+        guard saved else { return }
+        snapshot = Snapshot()
+        selectedCourse = nil
+        lastRefresh = nil
+        conflicts = []
+        pendingDecisions = [:]
+        downloadChoices = []
+        downloadSelection = []
+        downloadState = LectureDownloadState()
+        await refresh()
+    }
+
     func logout() {
         guard !downloadState.running,!busy else { return }
         contentNotifications.clearDelivered()

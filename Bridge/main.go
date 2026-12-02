@@ -68,6 +68,17 @@ func main() {
 		defer cancel()
 	}
 	switch r.Command {
+	case "term-list":
+		rows, listErr := s.TermList(ctx, app.TermListOptions{})
+		err = listErr
+		if err == nil {
+			emit("result", rows)
+		}
+	case "term-select":
+		_, err = s.SelectTerm(ctx, r.TermValue, app.UserOption{})
+		if err == nil {
+			emit("done", nil)
+		}
 	case "board-read":
 		var data []byte
 		data, err = s.BoardRead(ctx, app.BoardOptions{Kind: r.Kind, TermValue: r.TermValue, SubjectID: r.SubjectID, BoardNo: r.BoardNo, MasterNo: r.MasterNo}, r.FileSN)
