@@ -16,7 +16,13 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment:.center) {
                 Image(systemName:"graduationcap.fill").font(.title2).foregroundStyle(Color(nsColor:Theme.tone(50)))
-                VStack(alignment:.leading,spacing:2) { Text(model.snapshot.studentName.map { "\(Bundle.main.object(forInfoDictionaryKey:"CFBundleName") as? String ?? "KLAP") - \($0)" } ?? (Bundle.main.object(forInfoDictionaryKey:"CFBundleName") as? String ?? "KLAP")).font(.title3.bold()).lineLimit(1); Text(model.snapshot.timetable?.Term.label ?? "나의 캠퍼스").font(.caption).foregroundStyle(.secondary) }
+                VStack(alignment:.leading,spacing:2) { Text(model.snapshot.studentName.map { "\(Bundle.main.object(forInfoDictionaryKey:"CFBundleName") as? String ?? "KLAP") - \($0)" } ?? (Bundle.main.object(forInfoDictionaryKey:"CFBundleName") as? String ?? "KLAP")).font(.title3.bold()).lineLimit(1)
+                    if !model.onboarding && !model.loggedOut && !model.showDownloads && !showAcademic && !showAttendance && !model.showSettings && !showChanges && model.selectedCourse == nil && !model.showLogin {
+                        TermSelector(model: model)
+                    } else {
+                        Text(model.snapshot.timetable?.Term.label ?? "나의 캠퍼스").font(.caption).foregroundStyle(.secondary)
+                    }
+                }
                 Spacer()
                 if !model.onboarding {
                 if model.busy { ProgressView().controlSize(.small).frame(width:28,height:28) }
